@@ -17,6 +17,11 @@
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.2" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="System.Formats.Asn1" Version="8.0.1" />
+    <PackageReference Include="Azure.Identity" Version="1.11.4" />
+    <PackageReference Include="Microsoft.Identity.Client" Version="4.61.3" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\DevOpsLab.Application\DevOpsLab.Application.csproj" />
     <ProjectReference Include="..\DevOpsLab.Domain\DevOpsLab.Domain.csproj" />
   </ItemGroup>
