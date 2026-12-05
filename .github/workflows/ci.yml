@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ============================================================================
 # Reference solution - Session 8: Registry, Provenance, SemVer, Build Once
 # This is the Session 7 ci.yml, EXTENDED. Still one workflow file.
@@ -20,6 +21,8 @@
 #   Session 9  - deploy the published digest to Staging, smoke tests
 #   Session 10 - database migrations and the Production approval gate
 # ============================================================================
+=======
+>>>>>>> 7314a74728f0cc6f2757a8af2cb993b5a1d3542f
 name: CI
 
 on:
@@ -29,9 +32,12 @@ on:
     branches: [main]
   workflow_dispatch:
 
+<<<<<<< HEAD
 # NO paths-ignore: a skipped required workflow never reports its check.
 
 # Least privilege by default. Only the `sast` job widens it, for itself.
+=======
+>>>>>>> 7314a74728f0cc6f2757a8af2cb993b5a1d3542f
 permissions:
   contents: read
 
@@ -39,30 +45,50 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+<<<<<<< HEAD
 # Explicit bash = `bash --noprofile --norc -eo pipefail {0}` (Session 5).
 defaults:
   run:
     shell: bash
+=======
+defaults:
+  run:
+    shell: bash          # you will find out why after the break
+>>>>>>> 7314a74728f0cc6f2757a8af2cb993b5a1d3542f
 
 env:
   DOTNET_NOLOGO: true
   DOTNET_CLI_TELEMETRY_OPTOUT: true
+<<<<<<< HEAD
   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
   COVERAGE_THRESHOLD: 75          # agreed in Session 4 - never lowered to fit
   DIFF_COVERAGE_THRESHOLD: 80
 
 jobs:
   # --------------------------------------------------------------------------
+=======
+  COVERAGE_THRESHOLD: 75
+  DIFF_COVERAGE_THRESHOLD: 80
+
+jobs:
+>>>>>>> 7314a74728f0cc6f2757a8af2cb993b5a1d3542f
   build-and-test:
     name: build-and-test
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+<<<<<<< HEAD
 
+=======
+>>>>>>> 7314a74728f0cc6f2757a8af2cb993b5a1d3542f
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
+<<<<<<< HEAD
           fetch-depth: 0            # diff coverage needs the history of main
+=======
+          fetch-depth: 0
+>>>>>>> 7314a74728f0cc6f2757a8af2cb993b5a1d3542f
 
       - name: Setup .NET 8
         uses: actions/setup-dotnet@v6
@@ -72,6 +98,7 @@ jobs:
       - name: Restore
         run: dotnet restore DevOpsLab.sln
 
+<<<<<<< HEAD
       # Session 7. `dotnet list package --vulnerable` exits 0 even when it finds
       # something, and without --include-transitive it does not look where most
       # vulnerabilities live. The script fixes both, and fails closed.
@@ -371,3 +398,7 @@ jobs:
           push-to-registry: true
           create-storage-record: false
       
+=======
+      - name: Build
+        run: dotnet build DevOpsLab.sln --configuration Release --no-restore
+>>>>>>> 7314a74728f0cc6f2757a8af2cb993b5a1d3542f
